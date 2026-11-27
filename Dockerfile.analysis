@@ -1,0 +1,14 @@
+# Dockerfile.analysis
+FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install the specific library for this service
+RUN pip install --no-cache-dir statsmodels
+
+COPY analysis_exporter.py .
+
+CMD ["python", "analysis_exporter.py"]

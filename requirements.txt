@@ -1,0 +1,4 @@
+prometheus_client
+SQLAlchemy
+psycopg2-binary
+pandas

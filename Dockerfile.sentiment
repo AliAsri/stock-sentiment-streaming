@@ -1,0 +1,24 @@
+# Use a Python base image
+FROM python:3.11-slim
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the requirements file first for better layer caching
+COPY requirements.txt .
+# Install the base requirements
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Install additional libraries needed ONLY for this service
+# This includes the web server (uvicorn) and the ML libraries
+RUN pip install --no-cache-dir "fastapi[all]" uvicorn torch transformers
+
+# Copy the sentiment service source code into the container
+COPY sentiment_service.py .
+
+# Expose the port the API will run on
+EXPOSE 8000
+
+# Command to run the FastAPI application using the Uvicorn server
+# The server will be accessible from other containers on port 8000
+CMD ["uvicorn", "sentiment_service:app", "--host", "0.0.0.0", "--port", "8000"]
